@@ -450,6 +450,17 @@ slmgr -skms 192.168.13.1
 slmgr -ato 
 ```
 
+# 6 - SWORD Proyect
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword.png)
+
+```console
+Extract these files /www directory
+bash installed on your router otherwise the scripts wont work 
+(opkg update; opkg install bash –force-depends)‏
+give 655 to the /cgi-bin directory (chmod -R 655 /www/cgi-bin/*
+navigate to  “192.168.13.1/SWORD” 
+```
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword1.png)
 
 
 
