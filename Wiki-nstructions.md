@@ -1,23 +1,23 @@
-Welcome to the Lan-Dropbox wiki-nstructions!!!
+# Welcome to the Lan-Dropbox wiki-nstructions!!!
 
 I needed a wireless access point with some network functions for home and I found this Chinese model at a good price in which OpenWRT and some tools can be installed.
 
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/1.png)
 
-Go check if there is firmware for this device on the official site.
+### Go check if there is firmware for this device on the official site.
 
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/2.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/3.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/4.png)
 
-INSTALL OPENWRT:
+## INSTALL OPENWRT:
 http://archive.openwrt.org/chaos_calmer/15.05.1/ramips/mt7620/
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/5.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/6.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/7.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/9.png)
 
-Copy the OpenWrt’s root filesystem onto an external USB flash drive:
+### Copy the OpenWrt’s root filesystem onto an external USB flash drive:
 ```console
 opkg update
 opkg install block-mount
@@ -89,7 +89,73 @@ tar -C /tmp/cproot -cvf - . | tar -C /mnt/sda1 -xf -
 umount /tmp/cproot
 ```
 
-Instalar nano
+Install nano
 ```console
 opkg install nano
+```
+Next use fstab to mount the USB drive when it boots up and use it as root
+```console
+block detect > /etc/config/fstab (create the initial /etc/config/fstab if not exist) or 
+nano /etc/config/fstab
+```
+Add the following to the text file.
+```console
+config 'mount'
+ option target /
+ option device /dev/sda1
+ option fstype ext4
+ option options rw,sync
+ option enabled 1
+ option enabled_fsck 0
+```
+Restart and test:
+```console
+
+```
+We see the space with df:
+```console``
+df
+```
+
+
+
+```console
+
+```
+
+```console
+
+```
+
+```console
+
+```
+
+```console
+
+```
+
+```console
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+```console
+
 ```
