@@ -194,14 +194,70 @@ ifup wifi
 
 ## OpenWrt tor setup
 
-Instalar Tor
+### Instalar Tor
 ```console
-
-```
-```console
-
-```
 opkg update
+opkg install tor
+```
+### I store the Tor related data in the /etc/tor/data folder instead of /var/lib/tor
+```console
+mkdir -p /etc/tor/data
+```
+### Backup 
+```console
+cp /etc/tor/torrc /etc/tor/torrc.bac
+```
+### Create a new Tor config file
+```console
+nano /etc/tor/torrc
+```
+### Configuration:
+```console
+DataDirectory /etc/tor/data/
+Log notice file /etc/tor/data/notices.log
+
+AllowUnverifiedNodes middle,rendezvous
+VirtualAddrNetworkIPv4 10.192.0.0/11
+AutomapHostsSuffixes .onion,.exit
+AutomapHostsOnResolve 1
+
+TransPort 9040
+TransListenAddress 192.168.2.1
+
+DNSPort 9053
+DNSListenAddress 192.168.2.1
+
+SocksPort 9050
+SocksBindAddress 192.168.2.1:9050
+SocksBindAddress 192.168.1.1:9050
+```
+### Tor start:
+```console
+/etc/init.d/tor start
+```
+Monitor the Tor log data
+```console
+tail -f /etc/tor/data/notices.log (create first archive if dont exist)
+```
+edit Tor init script, `/etc/init.d/tor` to successfully start tor at every boot. I've to add some delay before starting the main tor process. Add sleep 30 before the procd_open_instance line close to the end of `/etc/init.d/tor` file.
+```console
+
+```
+
+```console
+
+```
+
+```console
+
+```
+
+```console
+
+```
+
+
+
 
 
 
@@ -226,3 +282,4 @@ Avoiding  issues due to low RAM
 ```console
 
 ```
+
