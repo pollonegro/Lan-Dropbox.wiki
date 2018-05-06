@@ -499,9 +499,14 @@ procd_set_param command $PROG "-c" "$config_file" "-q" "--daq-dir" "/usr/lib/daq
 
 ### Configuration:
 
+```console
+snort -c "snort.conf" -i "lo" --daq-dir /usr/lib/daq
+```
 
-
-
+Start:
+```console
+/etc/init.d/snort start
+```
 
 
 ```console
