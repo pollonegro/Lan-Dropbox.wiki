@@ -425,6 +425,41 @@ $referrer = $_SERVER['HTTP_REFERER'];
 The final result is an email alert and the credentials that are stored in a local file on the router:
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/pas.png)
 
+# 5 - KMS Server
+
+### A - Install:
+```console
+echo "src/gz announce http://cokebar.github.io/openwrt-vlmcsd/OpenWrt" >> /etc/opkg.conf
+opkg update
+opkg install vlmcsd
+opkg update
+cd /tmp
+opkg install vlmcsd*.ipk
+opkg install luci-app-vlmcsd*.ipk
+```
+### B - Check if the automatic activation is configured correctly: (In windows client shell)
+```console
+nslookup -type=srv _vlmcs._tcp.lan
+```
+### C - Establish key management service: (In windows client shell)
+```console
+slmgr -skms
+```
+### D - Activate:
+```console
+slmgr -ato 
+```
+
+```console
+
+```
+
+```console
+
+```
+
+
+
 
 
 
@@ -441,6 +476,7 @@ https://wiki.openwrt.org/doc/howto/extroot
 https://medium.com/@tomac/a-15-openwrt-based-diy-pen-test-dropbox-26a98a5fa5e5
 http://www.rationallyparanoid.com/articles/tcpdump.html
 https://www.bettercap.org/legacy/
+KMS - cokebar
 
 
 
