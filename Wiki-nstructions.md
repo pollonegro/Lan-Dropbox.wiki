@@ -246,15 +246,39 @@ edit Tor init script, `/etc/init.d/tor` to successfully start tor at every boot.
 ## Firewall rules to forward all internet traffic through Tor network
 Add iptables rules to forward all traffic from wlan0 interface through Tor network.
 
-Edit `/etc/firewall.user` file:
+### Edit `/etc/firewall.user` file:
+```console
+tor_rules() {
+iptables -t nat -A PREROUTING -i wlan0 -p tcp --dport 22 -j REDIRECT --to-ports 22
+iptables -t nat -A PREROUTING -i wlan0 -p tcp --dport 9050 -j REDIRECT --to-ports 9050
+iptables -t nat -A PREROUTING -i wlan0 -p udp --dport 53 -j REDIRECT --to-ports 9053
+iptables -t nat -A PREROUTING -i wlan0 -p tcp --syn -j REDIRECT --to-ports 9040
+}
+tor_rules
+```
+### Restart the firewall service to take the changes effect.
+```console
+/etc/init.d/firewall restart
+```
+This rules wouldn't redirect ssh and SOCKS proxy requests from any device connected through WiFi .
+
+### Avoiding  issues due to low RAM
+Adding a swap space will improve the scenario to a great extent, 8-16 MB of swap space is fine, it never consumes more than 2-3 MB of swap space.
+To add swap space, it may used a dedicated swap partition or simply create a swap file and use it.
+```console
+dd if=/dev/zero of=/swap_file bs=1M count=32
+mkswap /swap_file
+echo 95 > /proc/sys/vm/swappiness
+swapon /swap_file
+```
+To make it permanent add vm.swappiness=95 to the `/etc/sysctl.conf` file.
+```console
+echo 'vm.swappiness=95' >>  /etc/sysctl.conf
+```
+Add swapon /swap_file to `/etc/rc.local` before the `exit 0` line, that's all. Here's how you can check memory usage after activating the swap.
 
 
 
-
-
-
-
-Avoiding  issues due to low RAM
 
 
 
