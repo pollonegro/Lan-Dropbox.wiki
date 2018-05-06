@@ -121,25 +121,78 @@ df
 ## So far, ap with OpenWRT and 4GB of space for tools, captures ... and also add anonymity with tor.
 
 
-```console
 
+# 2 - OpenWrt Tor proxy and anonymizing middlebox setup
+
+## OpenWrt routed AP setup
+### Login to the router via ssh, and take backup of all related configuration files, change the ssh IP according to your setup.
+```console
+ssh root@192.168.1.1
+cp /etc/config/network  /etc/config/network.bac
+cp /etc/config/dhcp     /etc/config/dhcp.bac
+cp /etc/config/firewall /etc/config/firewall.bac
+cp /etc/config/wireless /etc/config/wireless.bac
+```
+### Edit /etc/config/network and add a new network interface wifi
+```console
+config interface   'wifi'
+    option proto   'static'
+    option ipaddr  '192.168.2.1'
+    option netmask '255.255.255.0'
+```
+Edit /etc/config/dhcp and create new DHCP pool for the wifi interface
+```console
+config dhcp 'wifi'
+    option interface    'wifi'
+    option start        '100'    
+    option limit        '150'    
+    option leasetime    '12h' 
+```
+Edit /etc/config/firewall and create a new firewall zone wifi and setup forwarding rules
+```console
+config zone
+    option name    'wifi'
+    option input   'ACCEPT'
+    option output  'ACCEPT'
+    option forward 'REJECT'
+    option network 'wifi'
+
+config forwarding
+    option src     'wifi'
+    option dest    'wan' 
+
+config forwarding
+    option src     'wan'
+    option dest    'wifi'
+```
+Edit /etc/config/wireless to modify the existing Wi-Fi hotspot setup, change the option network to wifi from lan in the wifi-iface section.
+```console
+config wifi-device    'radio0'
+    option type       'mac80211'
+    option hwmode     '11g'
+    option path       'platform/ar933x_wmac'
+    option htmode     'HT20'
+    option channel    '1'
+    option country    'IN'
+    option txpower    '20'
+
+config wifi-iface
+    option device     'radio0'
+    option ssid       'Tor HotSpot'
+    option mode       'ap'
+    option network    'wifi'
+    option disabled   '0'
+    option encryption 'psk2'
+    option key        'verysecret'
+```
+Bring up the wifi network interface and restart dnsmasq and network service.
+```console
+ifup wifi
+/etc/init.d/dnsmasq  restart
+/etc/init.d/network  restart
 ```
 
-```console
-
-```
-
-```console
-
-```
-
-```console
-
-```
-
-```console
-
-```
+## OpenWrt tor setup
 
 
 
@@ -147,7 +200,11 @@ df
 
 
 
+## Firewall rules to forward all internet traffic through Tor network
+Avoiding  issues due to low RAM
 
+
+## Test the OpenWrt Tor transparent proxy and auto forwarding
 
 
 
