@@ -25,9 +25,8 @@ Copy the OpenWrt’s root filesystem onto an external USB flash drive:
 `opkg install fdisk`
 
 
-`
+```
 
-`
 root@OpenWrt:~# fdisk -l
 ...
 Disk /dev/sda: 4229 MB, 4229496832 bytes
@@ -40,5 +39,6 @@ Disk identifier: 0x00933453
    Device Boot      Start         End      Blocks   Id  System
 /dev/sda1              63     8257409     4128673+  83  Linux
 
+```
 
 
