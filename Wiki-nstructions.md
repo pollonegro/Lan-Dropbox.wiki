@@ -271,23 +271,30 @@ mkswap /swap_file
 echo 95 > /proc/sys/vm/swappiness
 swapon /swap_file
 ```
-To make it permanent add vm.swappiness=95 to the `/etc/sysctl.conf` file.
+### To make it permanent add vm.swappiness=95 to the `/etc/sysctl.conf` file.
 ```console
 echo 'vm.swappiness=95' >>  /etc/sysctl.conf
 ```
 Add swapon /swap_file to `/etc/rc.local` before the `exit 0` line, that's all. Here's how you can check memory usage after activating the swap.
 
-
-
-
-
-
-
-
 ## Test the OpenWrt Tor transparent proxy and auto forwarding
+Connect a device to the new Wi-Fi hotspot, the connected device should receive a IP address in the 192.168.2.0/24 range. Check if Tor working or not, open up https://check.torproject.org/ in a browser to verify.
+
+For check your public IP
+```console
+wget -cq http://ident.me -O -
+```
+In firefox proxy configuration is pretty simple, open Edit > Preferences > Advanced > Network > Connection > Settings from the menu bar. Then choose Manual proxy configuration set SOCKS host to 192.168.2.1 and Port 9050 and SOCKS v5 and must check the Remote DNS option. A screenshot bellow,
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ff_proxy_config.png)
 
 
+# Analyzing with "Remote Wireshark Listener"
 
+### SSH on the router with OpenWrt installed (port 22) and install `iptables-mod-tee` with the following command:
+```console
+opkg update
+opkg install iptables-mod-tee
+```
 
 
 
