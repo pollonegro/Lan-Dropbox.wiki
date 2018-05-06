@@ -34,7 +34,8 @@ fdisk -l
 ```console
 fdisk /dev/sda
 
-root@OpenWrt:~# fdisk /dev/sdaCommand (m for help): d
+root@OpenWrt:~# fdisk /dev/sda
+Command (m for help): d
 Selected partition 1
 Partition 1 has been deleted.
 
