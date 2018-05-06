@@ -450,53 +450,6 @@ slmgr -skms
 slmgr -ato 
 ```
 
-```console
-
-```
-
-```console
-
-```
-
-
-
-
-
-
-
---------------------              en        construccion              --------------------
-
-
-
-
-
-
-Fuentes:
-https://wiki.openwrt.org/doc/howto/extroot
-https://medium.com/@tomac/a-15-openwrt-based-diy-pen-test-dropbox-26a98a5fa5e5
-http://www.rationallyparanoid.com/articles/tcpdump.html
-https://www.bettercap.org/legacy/
-KMS - cokebar
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
