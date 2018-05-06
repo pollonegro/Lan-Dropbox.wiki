@@ -113,13 +113,13 @@ config 'mount'
 
 -------foto
 
-###We see the space with df:
+### See the space with df:
 ```console
 df
 ```
+-------foto
 
 ###  So far, ap with OpenWRT and 4GB of space for tools, captures ... and also add anonymity with tor.
-
 
 
 # 2 - OpenWrt Tor proxy and anonymizing middlebox setup
@@ -241,32 +241,23 @@ SocksBindAddress 192.168.1.1:9050
 tail -f /etc/tor/data/notices.log (create first archive if dont exist)
 ```
 edit Tor init script, `/etc/init.d/tor` to successfully start tor at every boot. I've to add some delay before starting the main tor process. Add sleep 30 before the procd_open_instance line close to the end of `/etc/init.d/tor` file.
-```console
-
-```
-
-```console
-
-```
-
-```console
-
-```
-
-```console
-
-```
-
-
-
-
-
-
-
 
 
 ## Firewall rules to forward all internet traffic through Tor network
+Add iptables rules to forward all traffic from wlan0 interface through Tor network.
+
+Edit `/etc/firewall.user` file:
+
+
+
+
+
+
+
 Avoiding  issues due to low RAM
+
+
+
 
 
 ## Test the OpenWrt Tor transparent proxy and auto forwarding
