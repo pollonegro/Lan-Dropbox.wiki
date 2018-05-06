@@ -443,7 +443,7 @@ nslookup -type=srv _vlmcs._tcp.lan
 ```
 ### C - Establish key management service: (In windows client shell)
 ```console
-slmgr -skms
+slmgr -skms 192.168.13.1
 ```
 ### D - Activate: (In windows client shell)
 ```console
