@@ -19,9 +19,11 @@ http://archive.openwrt.org/chaos_calmer/15.05.1/ramips/mt7620/
 
 Copy the OpenWrt’s root filesystem onto an external USB flash drive:
 
-`opkg update
-opkg install block-mount
-opkg install fdisk`
+`opkg update`
+`opkg install block-mount`
+`opkg install fdisk`
+
+
 
 root@OpenWrt:~# fdisk -l
 ...
