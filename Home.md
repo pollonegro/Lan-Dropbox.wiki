@@ -18,15 +18,21 @@ http://archive.openwrt.org/chaos_calmer/15.05.1/ramips/mt7620/
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/9.png)
 
 Copy the OpenWrt’s root filesystem onto an external USB flash drive:
-
 ```console
 opkg update
 opkg install block-mount
 opkg install fdisk
 ```
 
-First, install fdisk, a tool to tell you info about attached devices:
+Activate USB support and ext4 file system
+```console
+opkg install kmod-usb-storage
+opkg install kmod-fs-ext4
+opkg install e2fsprogs
+```
 
+
+First, install fdisk, a tool to tell you info about attached devices:
 ```console
 root@OpenWrt:~# fdisk -l
 ...
