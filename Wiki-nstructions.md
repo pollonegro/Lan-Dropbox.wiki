@@ -383,7 +383,7 @@ In `/etc/config/uhttpd`, add the interpreter of the line list `.php = /usr/bin/p
 We want to create a specific presentation page for our target environment in an attempt to trick users into sending their credentials. We could also try to run malicious JavaScript or serve a malicious file such as an executable file, a browser extension or PDF.
 
 Para capturar las credenciales enviadas, utilizo el siguiente código para el formulario de inicio de sesión (snippet):
-`
+```console
 <script type="text/javascript">
  function submitTextToCapture() {
       username = document.getElementById("username").value;
@@ -397,7 +397,7 @@ Para capturar las credenciales enviadas, utilizo el siguiente código para el fo
  <button type="button" id="button" onclick="submitTextToCapture()">Continue</button>
 </form>
 
-`
+```
 
 ```console
 
