@@ -69,12 +69,12 @@ Calling ioctl() to re-read partition table.
 Syncing disks.
 ```
 
-
+Format the drive to ex4.
+`kfs.ext4 /dev/sda1`
+https://github.com/pollonegro/Lan-Dropbox/blob/master/img/9.png
 ```console
-
-```
-```console
-
+mkdir /mnt/sda1
+mount /dev/sda1 /mnt/sda1
 ```
 ```console
 
