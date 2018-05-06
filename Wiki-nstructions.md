@@ -362,7 +362,7 @@ We can see the deciphered traffic, and therefore, the credentials in clear text.
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/test1.png)
 
 
-# 4 - Capacitive portal for OpenWRT
+# 4 - Capacitive portal
 Install NoDogSplash through the web interface or from Github
 
 ### A - Install PHP
