@@ -110,15 +110,15 @@ config 'mount'
  option enabled_fsck 0
 ```
 ### Restart and test:
-```console
 
-```
+-------foto
+
 ###We see the space with df:
 ```console
 df
 ```
 
-## So far, ap with OpenWRT and 4GB of space for tools, captures ... and also add anonymity with tor.
+###  So far, ap with OpenWRT and 4GB of space for tools, captures ... and also add anonymity with tor.
 
 
 
@@ -231,11 +231,12 @@ SocksPort 9050
 SocksBindAddress 192.168.2.1:9050
 SocksBindAddress 192.168.1.1:9050
 ```
+
 ### Tor start:
 ```console
 /etc/init.d/tor start
 ```
-Monitor the Tor log data
+### Monitor the Tor log data
 ```console
 tail -f /etc/tor/data/notices.log (create first archive if dont exist)
 ```
