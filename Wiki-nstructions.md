@@ -471,7 +471,7 @@ Reverse Shell VPS:
 
 
 # 6 - Snort
-Is a free and open source network intrusion prevention system (NIPS) and network intrusion detection system (NIDS)
+## Is a free and open source network intrusion prevention system (NIPS) and network intrusion detection system (NIDS)
 
 ### Install:
 
@@ -503,7 +503,7 @@ procd_set_param command $PROG "-c" "$config_file" "-q" "--daq-dir" "/usr/lib/daq
 snort -c "snort.conf" -i "lo" --daq-dir /usr/lib/daq
 ```
 
-Start:
+### Start:
 ```console
 /etc/init.d/snort start
 ```
