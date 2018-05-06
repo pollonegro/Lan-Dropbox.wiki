@@ -470,9 +470,13 @@ bash installed on your router otherwise the scripts wont work
 give 655 to the /cgi-bin directory (chmod -R 655 /www/cgi-bin/*
 navigate to  “192.168.13.1/SWORD” 
 ```
+System Information:
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword1.png)
+Web Interface:
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword2.png)
+WEP Cracking:
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword3.png)
+Reverse Shell VPS:
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword4.png)
 
 
