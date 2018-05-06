@@ -106,15 +106,7 @@ config 'mount'
  option enabled 1
  option enabled_fsck 0
 ```
-### J - Restart and test:
-
--------foto
-
-### K - See the space with df:
-```console
-df
-```
--------foto
+### J - Reboot and test.
 
 ###  So far, ap with OpenWRT and 4GB of space for tools, captures ... and also add anonymity with tor.
 
