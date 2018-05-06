@@ -10,7 +10,7 @@ I needed a wireless access point with some network functions for home and I foun
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/3.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/4.png)
 
-## INSTALL OPENWRT:
+## 1 INSTALL OPENWRT:
 http://archive.openwrt.org/chaos_calmer/15.05.1/ramips/mt7620/
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/5.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/6.png)
@@ -24,7 +24,7 @@ opkg install block-mount
 opkg install fdisk
 ```
 
-Activate USB support and ext4 file system
+### Activate USB support and ext4 file system
 ```console
 opkg install kmod-usb-storage
 opkg install kmod-fs-ext4
@@ -32,7 +32,7 @@ opkg install e2fsprogs
 fdisk -l
 ```
 
-Delete partition and create a new one
+### Delete partition and create a new one
 ```console
 fdisk /dev/sda
 
@@ -69,7 +69,7 @@ Calling ioctl() to re-read partition table.
 Syncing disks.
 ```
 
-Format the drive to ex4.
+### Format the drive to ex4.
 ```console
 kfs.ext4 /dev/sda1
 ```
@@ -81,7 +81,7 @@ mkdir /mnt/sda1
 mount /dev/sda1 /mnt/sda1
 ```
 
-Copy the current file system to the USB stick partition.
+### Copy the current file system to the USB stick partition.
 ```console
 mkdir -p /tmp/cproot
 mount --bind / /tmp/cproot
@@ -89,11 +89,11 @@ tar -C /tmp/cproot -cvf - . | tar -C /mnt/sda1 -xf -
 umount /tmp/cproot
 ```
 
-Install nano
+### Install nano
 ```console
 opkg install nano
 ```
-Next use fstab to mount the USB drive when it boots up and use it as root
+### Next use fstab to mount the USB drive when it boots up and use it as root
 ```console
 block detect > /etc/config/fstab (create the initial /etc/config/fstab if not exist) or 
 nano /etc/config/fstab
@@ -108,15 +108,16 @@ config 'mount'
  option enabled 1
  option enabled_fsck 0
 ```
-Restart and test:
+### Restart and test:
 ```console
 
 ```
-We see the space with df:
+###We see the space with df:
 ```console``
 df
 ```
 
+## So far, ap with OpenWRT and 4GB of space for tools, captures ... and also add anonymity with tor.
 
 
 ```console
