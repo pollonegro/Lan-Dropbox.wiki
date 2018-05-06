@@ -450,7 +450,7 @@ slmgr -skms 192.168.13.1
 slmgr -ato 
 ```
 
-# 6 - SWORD Proyect
+# 6 - SWORD Project
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword.png)
 
 ```console
