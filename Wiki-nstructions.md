@@ -114,7 +114,7 @@ config 'mount'
 
 ```
 ###We see the space with df:
-```console``
+```console
 df
 ```
 
@@ -140,7 +140,7 @@ config interface   'wifi'
     option ipaddr  '192.168.2.1'
     option netmask '255.255.255.0'
 ```
-Edit /etc/config/dhcp and create new DHCP pool for the wifi interface
+### Edit /etc/config/dhcp and create new DHCP pool for the wifi interface
 ```console
 config dhcp 'wifi'
     option interface    'wifi'
