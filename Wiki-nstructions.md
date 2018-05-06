@@ -1,5 +1,3 @@
-# Welcome to the Lan-Dropbox wiki-nstructions!!!
-
 I needed a wireless access point with some network functions for home and I found this Chinese model at a good price in which OpenWRT and some tools can be installed.
 
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/1.png)
@@ -10,21 +8,21 @@ I needed a wireless access point with some network functions for home and I foun
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/3.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/4.png)
 
-## 1 INSTALL OPENWRT:
+## 1 - INSTALL OPENWRT:
 http://archive.openwrt.org/chaos_calmer/15.05.1/ramips/mt7620/
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/5.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/6.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/7.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/9.png)
 
-### Copy the OpenWrt’s root filesystem onto an external USB flash drive:
+### A - Copy the OpenWrt’s root filesystem onto an external USB flash drive:
 ```console
 opkg update
 opkg install block-mount
 opkg install fdisk
 ```
 
-### Activate USB support and ext4 file system
+### B - Activate USB support and ext4 file system
 ```console
 opkg install kmod-usb-storage
 opkg install kmod-fs-ext4
@@ -32,7 +30,7 @@ opkg install e2fsprogs
 fdisk -l
 ```
 
-### Delete partition and create a new one
+### C - Delete partition and create a new one
 ```console
 fdisk /dev/sda
 
@@ -69,20 +67,20 @@ Calling ioctl() to re-read partition table.
 Syncing disks.
 ```
 
-### Format the drive to ex4.
+### D - Format the drive to ex4.
 ```console
 kfs.ext4 /dev/sda1
 ```
 
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/9.png)
 
-### Create a mount point and mount the partition you just created.
+### E - Create a mount point and mount the partition you just created.
 ```console
 mkdir /mnt/sda1
 mount /dev/sda1 /mnt/sda1
 ```
 
-### Copy the current file system to the USB stick partition.
+### F - Copy the current file system to the USB stick partition.
 ```console
 mkdir -p /tmp/cproot
 mount --bind / /tmp/cproot
@@ -90,16 +88,16 @@ tar -C /tmp/cproot -cvf - . | tar -C /mnt/sda1 -xf -
 umount /tmp/cproot
 ```
 
-### Install nano
+### G - Install nano
 ```console
 opkg install nano
 ```
-### Next use fstab to mount the USB drive when it boots up and use it as root
+### H - Next use fstab to mount the USB drive when it boots up and use it as root
 ```console
 block detect > /etc/config/fstab (create the initial /etc/config/fstab if not exist) or 
 nano /etc/config/fstab
 ```
-Add the following to the text file.
+### I - Add the following to the text file.
 ```console
 config 'mount'
  option target /
@@ -109,11 +107,11 @@ config 'mount'
  option enabled 1
  option enabled_fsck 0
 ```
-### Restart and test:
+### J - Restart and test:
 
 -------foto
 
-### See the space with df:
+### K - See the space with df:
 ```console
 df
 ```
