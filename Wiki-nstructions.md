@@ -73,8 +73,6 @@ Syncing disks.
 kfs.ext4 /dev/sda1
 ```
 
-![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/format.png)
-
 ### E - Create a mount point and mount the partition you just created.
 ```console
 mkdir /mnt/sda1
