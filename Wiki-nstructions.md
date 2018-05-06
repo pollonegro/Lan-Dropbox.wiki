@@ -470,6 +470,36 @@ Reverse Shell VPS:
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword4.png)
 
 
+# 6 - Snort
+Is a free and open source network intrusion prevention system (NIPS) and network intrusion detection system (NIDS)
+
+### Install:
+
+```console
+opkg update #update repo
+opkg install snort #install snort
+vi /etc/config/snort #Choose interface and config file
+vi /etc/snort/snort.conf #Setup snort config file
+/etc/init.d/snort enable #Run snort @ startup
+/etc/init.d/snort start #Start snort now
+```
+
+As of 03/03/2016 this will only install snort and run it without the installed config. In order to start with the config you must edit the /etc/init.d/snort file.
+
+
+`procd_set_param command $PROG "-q" "--daq-dir" "/usr/lib/daq/" "-i" "$interface" "-s" "-N"`
+
+with
+
+`procd_set_param command $PROG "-c" "$config_file" "-q" "--daq-dir" "/usr/lib/daq/" "-i" "$interface" "-s" "-N"
+`
+
+### Configuration:
+
+
+
+
+
 
 ```console
 
