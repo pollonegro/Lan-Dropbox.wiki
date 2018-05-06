@@ -427,7 +427,7 @@ The final result is an email alert and the credentials that are stored in a loca
 
 # 5 - KMS Server
 
-### A - Install:
+### A - Install: (In OpenWRT shell)
 ```console
 echo "src/gz announce http://cokebar.github.io/openwrt-vlmcsd/OpenWrt" >> /etc/opkg.conf
 opkg update
@@ -445,7 +445,7 @@ nslookup -type=srv _vlmcs._tcp.lan
 ```console
 slmgr -skms
 ```
-### D - Activate:
+### D - Activate: (In windows client shell)
 ```console
 slmgr -ato 
 ```
