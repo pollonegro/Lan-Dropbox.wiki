@@ -70,7 +70,10 @@ Syncing disks.
 ```
 
 Format the drive to ex4.
-`kfs.ext4 /dev/sda1`
+
+``console`
+kfs.ext4 /dev/sda1
+```
 https://github.com/pollonegro/Lan-Dropbox/blob/master/img/9.png
 ```console
 mkdir /mnt/sda1
