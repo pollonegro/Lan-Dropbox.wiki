@@ -1,4 +1,4 @@
-Welcome to the Lan-Dropbox wiki!
+Welcome to the Lan-Dropbox wiki-nstructions!!!
 
 I needed a wireless access point with some network functions for home and I found this Chinese model at a good price in which OpenWRT and some tools can be installed.
 
@@ -70,18 +70,26 @@ Syncing disks.
 ```
 
 Format the drive to ex4.
-
-``console`
+```console
 kfs.ext4 /dev/sda1
 ```
-https://github.com/pollonegro/Lan-Dropbox/blob/master/img/9.png
+
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/9.png)
+
 ```console
 mkdir /mnt/sda1
 mount /dev/sda1 /mnt/sda1
 ```
-```console
 
+Copy the current file system to the USB stick partition.
+```console
+mkdir -p /tmp/cproot
+mount --bind / /tmp/cproot
+tar -C /tmp/cproot -cvf - . | tar -C /mnt/sda1 -xf -
+umount /tmp/cproot
 ```
-```console
 
+Instalar nano
+```console
+opkg install nano
 ```
