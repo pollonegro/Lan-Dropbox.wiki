@@ -24,7 +24,9 @@ Copy the OpenWrt’s root filesystem onto an external USB flash drive:
 `opkg install fdisk`
 
 
-
+`
+***
+`
 root@OpenWrt:~# fdisk -l
 ...
 Disk /dev/sda: 4229 MB, 4229496832 bytes
