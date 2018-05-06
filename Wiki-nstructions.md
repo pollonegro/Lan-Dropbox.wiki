@@ -451,8 +451,17 @@ slmgr -skms 192.168.13.1
 slmgr -ato 
 ```
 
-# 6 - SWORD Project
+# 6 - SWORD Project (User Friendly Interface)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword.png)
+```console
+Pros:
+User Friendly Interface
+Speed
+Runs on phone
+Cons:
+Limited Tools
+Can’t launch Wi-Fi Attacks (while usb is used as storage)
+```
 
 ```console
 Extract these files /www directory
@@ -462,6 +471,9 @@ give 655 to the /cgi-bin directory (chmod -R 655 /www/cgi-bin/*
 navigate to  “192.168.13.1/SWORD” 
 ```
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword1.png)
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword2.png)
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword3.png)
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword4.png)
 
 
 
