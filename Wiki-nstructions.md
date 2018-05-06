@@ -148,7 +148,7 @@ config dhcp 'wifi'
     option limit        '150'    
     option leasetime    '12h' 
 ```
-Edit /etc/config/firewall and create a new firewall zone wifi and setup forwarding rules
+### Edit /etc/config/firewall and create a new firewall zone wifi and setup forwarding rules
 ```console
 config zone
     option name    'wifi'
@@ -165,7 +165,7 @@ config forwarding
     option src     'wan'
     option dest    'wifi'
 ```
-Edit /etc/config/wireless to modify the existing Wi-Fi hotspot setup, change the option network to wifi from lan in the wifi-iface section.
+### Edit /etc/config/wireless to modify the existing Wi-Fi hotspot setup, change the option network to wifi from lan in the wifi-iface section.
 ```console
 config wifi-device    'radio0'
     option type       'mac80211'
@@ -178,14 +178,14 @@ config wifi-device    'radio0'
 
 config wifi-iface
     option device     'radio0'
-    option ssid       'Tor HotSpot'
+    option ssid       'TorAP'
     option mode       'ap'
     option network    'wifi'
     option disabled   '0'
     option encryption 'psk2'
-    option key        'verysecret'
+    option key        '2GardeniasParaTi'
 ```
-Bring up the wifi network interface and restart dnsmasq and network service.
+### Bring up the wifi network interface and restart dnsmasq and network service.
 ```console
 ifup wifi
 /etc/init.d/dnsmasq  restart
@@ -194,6 +194,14 @@ ifup wifi
 
 ## OpenWrt tor setup
 
+Instalar Tor
+```console
+
+```
+```console
+
+```
+opkg update
 
 
 
