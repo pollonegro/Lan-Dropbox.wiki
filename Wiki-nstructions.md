@@ -354,10 +354,34 @@ bettercap -T [IP VÍCTIMA] --proxy -P POST
 ```
 In my case it would be as follows: `bettercap -T 192.168.100.251 -proxy -P POST`
 
-Si queremos que el ataque se realice a toda la red, simplemente no especificamos la IP de la víctima, y comenzará a captura todo el tráfico de red.
+If we want the attack to be made to the entire network, we simply do not specify the IP of the victim, and it will start to capture all the network traffic.
 ```console
 bettercap -T --proxy -P POST
 ```
+
+Once the victim accesses any https page (in this case Facebook).
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/face.png)
+
+We can see the deciphered traffic, and therefore, the credentials in clear text.
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/test1.png)
+
+
+# Portal capacitativo para OpenWRT
+Install NoDogSplash through the web interface or from Github
+
+Install PHP
+Since the NoDogSplash server is not compatible with PHP, this allows me to use PHP with the default OpenWRT uHTTPd server without installing another independent web server. Installing PHP is easy through SSH with the command
+
+```console
+opkg install php5 php5-cgi.
+```
+If this does not work, make sure you have the line `src/gz barrier_breaker_oldpackages http://downloads.openwrt.org/barrier_breaker/14.07/ar71xx/generic/packages/oldpackages/` in your `/etc/opkg.config` file and update the list of packages.
+En `/etc/config/uhttpd`, agrega el intérprete de la lista de líneas `.php = /usr/bin/php-cgi` a la sección _principal_.
+
+Configurar la página de bienvenida y capturar las credenciales
+Queremos crear una página de presentación específica para nuestro entorno objetivo en un intento de engañar a los usuarios para que nos envíen sus credenciales. También podríamos intentar ejecutar JavaScript malicioso o servir un archivo malicioso como un archivo ejecutable, una extensión del navegador o PDF.
+
+
 
 
 ```console
