@@ -447,7 +447,7 @@ The final result is an email alert and the credentials that are stored in a loca
 
 ### A - Install: (In OpenWRT shell)
 ```console
-echo "src/gz announce http://cokebar.github.io/openwrt-vlmcsd/OpenWrt" >> /etc/opkg.conf
+
 opkg install wget (if not installed)
 opkg update
 cd /tmp
