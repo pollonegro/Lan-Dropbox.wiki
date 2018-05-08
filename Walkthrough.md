@@ -13,9 +13,12 @@ I found this Chinese model at a good price in which OpenWRT and some security to
 
 [Firmware for this device](http://archive.openwrt.org/chaos_calmer/15.05.1/ramips/mt7620/)
 
+Fabric default interface:
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/5.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/6.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/7.png)
+
+New OpenWRT interface:
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/9.png)
 
 ### A - Copy the OpenWrt’s root filesystem onto an external USB flash drive:
