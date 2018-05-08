@@ -3,10 +3,16 @@ I found this Chinese model at a good price in which OpenWRT and some security to
 
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/1.png)
 
-### Go check if there is firmware for this device on the official site.
+Go check if there is firmware for this device on the official site.
 
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/2.png)
+
+Look for the exact model
+
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/3.png)
+
+Download it
+
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/4.png)
 
 ## 1 - INSTALL OPENWRT:
