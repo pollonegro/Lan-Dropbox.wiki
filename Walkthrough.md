@@ -10,7 +10,9 @@ I found this Chinese model at a good price in which OpenWRT and some security to
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/4.png)
 
 ## 1 - INSTALL OPENWRT:
-http://archive.openwrt.org/chaos_calmer/15.05.1/ramips/mt7620/
+
+[Firmware for this device](http://archive.openwrt.org/chaos_calmer/15.05.1/ramips/mt7620/)
+
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/5.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/6.png)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/7.png)
