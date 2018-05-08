@@ -449,11 +449,12 @@ The final result is an email alert and the credentials that are stored in a loca
 ```console
 echo "src/gz announce http://cokebar.github.io/openwrt-vlmcsd/OpenWrt" >> /etc/opkg.conf
 opkg install wget (if not installed)
-opkg install vlmcsd
 opkg update
 cd /tmp
-opkg install vlmcsd*.ipk
-opkg install luci-app-vlmcsd*.ipk
+wget --no-check-certificate https://github.com/pollonegro/Lan-Dropbox/blob/master/firmware/OpenKMS/luci-app-vlmcsd_1.0.2-1_all.ipk
+wget --no-check-certificate https://github.com/pollonegro/Lan-Dropbox/blob/master/firmware/OpenKMS/vlmcsd_svn1111-1_ramips_24kec.ipk
+opkg update
+
 ```
 ### B - Check if the automatic activation is configured correctly: (In windows client shell)
 ```console
