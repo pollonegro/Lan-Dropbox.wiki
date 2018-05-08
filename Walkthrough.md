@@ -449,6 +449,7 @@ The final result is an email alert and the credentials that are stored in a loca
 ```console
 echo "src/gz announce http://cokebar.github.io/openwrt-vlmcsd/OpenWrt" >> /etc/opkg.conf
 opkg update
+opkg install wget (if not installed)
 opkg install vlmcsd
 opkg update
 cd /tmp
