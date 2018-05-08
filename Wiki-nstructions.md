@@ -71,13 +71,13 @@ Syncing disks.
 
 ### D - Format the drive to ex4.
 ```console
-kfs.ext4 /dev/sda1
+mkfs.ext4 /dev/sda
 ```
 
 ### E - Create a mount point and mount the partition you just created.
 ```console
-mkdir /mnt/sda1
-mount /dev/sda1 /mnt/sda1
+mkdir /mnt/sda
+mount /dev/sda /mnt/sda
 ```
 
 ### F - Copy the current file system to the USB stick partition.
