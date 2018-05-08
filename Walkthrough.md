@@ -22,6 +22,15 @@ Fabric default interface:
 New OpenWRT interface:
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/9.png)
 
+Set password and recommend changing the ip range by default 192.168.1.1 by 192.168.X.X so as not to cause conflict.
+
+Activate ssh connection by lan, save and restart
+
+### Connect by ssh to 192.168.X.X with user:
+root // password_selected
+
+
+
 ### A - Copy the OpenWrt’s root filesystem onto an external USB flash drive:
 ```console
 opkg update
