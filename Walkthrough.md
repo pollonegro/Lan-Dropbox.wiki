@@ -450,9 +450,15 @@ The final result is an email alert and the credentials that are stored in a loca
 
 opkg install wget (if not installed)
 opkg update
+
+(Transferir archivos por SCP, desde consola linux):
+scp luci-app-vlmcsd_1.0.2-1_all.ipk root@192.168.13.1:/tmp/
+scp vlmcsd_svn1111-1_ramips_24kec.ipk root@192.168.13.1:/tmp/
+
+(Por ssh en OpenWRT):
 cd /tmp
-wget --no-check-certificate https://github.com/pollonegro/Lan-Dropbox/blob/master/firmware/OpenKMS/luci-app-vlmcsd_1.0.2-1_all.ipk
-wget --no-check-certificate https://github.com/pollonegro/Lan-Dropbox/blob/master/firmware/OpenKMS/vlmcsd_svn1111-1_ramips_24kec.ipk
+opkg install vlmcsd_svn1111-1_ramips_24kec.ipk 
+opkg install luci-app-vlmcsd_1.0.2-1_all.ipk 
 opkg update
 
 ```
