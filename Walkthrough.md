@@ -387,7 +387,7 @@ Install NoDogSplash through the web interface or from Github
 Since the NoDogSplash server is not compatible with PHP, this allows me to use PHP with the default OpenWRT uHTTPd server without installing another independent web server. Installing PHP is easy through SSH with the command
 
 ```console
-opkg install php5 php5-cgi.
+opkg install php5 php5-cgi
 ```
 If this does not work, make sure you have the line `src/gz barrier_breaker_oldpackages http://downloads.openwrt.org/barrier_breaker/14.07/ar71xx/generic/packages/oldpackages/` in your `/etc/opkg.config` file and update the list of packages.
 
