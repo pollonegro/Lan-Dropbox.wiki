@@ -392,7 +392,8 @@ uci commit
 
 Trough web interface go to:  Network > Wifi > Add
 
----- foto interfaces
+![Wifi interface](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/wifi.png)
+![Wifi config](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/wifi2.png)
 
 Finally Save & Apply and reboot
 
