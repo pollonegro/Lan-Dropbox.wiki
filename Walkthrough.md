@@ -391,7 +391,7 @@ opkg install php5 php5-cgi
 ```
 If this does not work, make sure you have the line `src/gz barrier_breaker_oldpackages http://downloads.openwrt.org/barrier_breaker/14.07/ar71xx/generic/packages/oldpackages/` in your `/etc/opkg.config` file and update the list of packages.
 
-In `/etc/config/uhttpd`, add the interpreter of the line list `.php = /usr/bin/php-cgi` to the 'main' section.
+In `/etc/config/uhttpd`, add the interpreter of the line list interpreter '.php=/usr/bin/php-cgi' to the 'main' section.
 
 ### B - Set up the welcome page and capture the credentials
 We want to create a specific presentation page for our target environment in an attempt to trick users into sending their credentials. We could also try to run malicious JavaScript or serve a malicious file such as an executable file, a browser extension or PDF.
