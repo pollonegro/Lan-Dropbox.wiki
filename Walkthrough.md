@@ -401,6 +401,32 @@ Edit `/etc/nodogsplash/htdocs/splash.html` (Main page of captive portal)
 
 Check all with:   `ndsctl status`
 
+Must return something similar to the following:
+
+``````console
+==================
+NoDogSplash Status
+====
+Version: 0.9_beta9.9.9
+Uptime: 0d 0h 0m 12s
+Gateway Name: OpenWrt Nodogsplash
+Managed interface: br-lan
+Managed IP range: 0.0.0.0/0
+Server listening: 192.168.13.1:2050
+Splashpage: /etc/nodogsplash/htdocs/splash.html
+Traffic control: no
+Total download: 4 kByte; avg: 3.12533 kbit/s
+Total upload: 8 kByte; avg: 5.822 kbit/s
+====
+Client authentications since start: 0
+Current clients: 0
+====
+Blocked MAC addresses: none
+Allowed MAC addresses: N/A
+Trusted MAC addresses: none
+========
+``````
+
 ### A - Install PHP
 Since the NoDogSplash server is not compatible with PHP, this allows me to use PHP with the default OpenWRT uHTTPd server without installing another independent web server. Installing PHP is easy through SSH with the command
 
