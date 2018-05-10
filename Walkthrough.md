@@ -380,8 +380,25 @@ We can see the deciphered traffic, and therefore, the credentials in clear text.
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/test1.png)
 
 
-# 4 - Capacitive portal
-Install NoDogSplash through the web interface or from Github
+# 4 - Capacitive portal and additional Wifi interface
+Install NoDogSplash through SSh
+
+opkg upgrade
+opkg install nodogsplash
+uci set nodogsplash.@instance[0].enabled=1
+uci commit
+/etc/init.d/nodogsplash start
+/etc/init.d/nodogsplash enable
+
+Trough web interface go to:  Network > Wifi > Add
+
+---- foto interfaces
+
+Finally Save & Apply and reboot
+
+Edit `/etc/nodogsplash/htdocs/splash.html` (Main page of captive portal)
+
+Check all with:   `ndsctl status`
 
 ### A - Install PHP
 Since the NoDogSplash server is not compatible with PHP, this allows me to use PHP with the default OpenWRT uHTTPd server without installing another independent web server. Installing PHP is easy through SSH with the command
