@@ -4,11 +4,11 @@
 opkg install wget (if not installed)
 opkg update
 
-(Transferir archivos por SCP, desde consola linux):
+(Transfer files by SCP, from linux console):
 scp luci-app-vlmcsd_1.0.2-1_all.ipk root@192.168.13.1:/tmp/
 scp vlmcsd_svn1111-1_ramips_24kec.ipk root@192.168.13.1:/tmp/
 
-(Por ssh en OpenWRT):
+(By ssh in OpenWRT):
 cd /tmp
 opkg install vlmcsd_svn1111-1_ramips_24kec.ipk 
 opkg install luci-app-vlmcsd_1.0.2-1_all.ipk 
