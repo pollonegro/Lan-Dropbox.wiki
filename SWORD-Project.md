@@ -17,10 +17,10 @@ give 655 to the /cgi-bin directory (chmod -R 655 /www/cgi-bin/*
 navigate to  “192.168.13.1/SWORD” 
 ```
 System Information:
-![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword1.png)
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sw1.png)
 Web Interface and utils:
-![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword2.png)
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sw2.png)
 
-![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword3.png)
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sw3.png)
 
 
