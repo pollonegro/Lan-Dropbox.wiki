@@ -36,9 +36,3 @@ snort -c "snort.conf" -i "lo" --daq-dir /usr/lib/daq
 ```console
 /etc/init.d/snort start
 ```
-
-
-```console
-
-```
-
