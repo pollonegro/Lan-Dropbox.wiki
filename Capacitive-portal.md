@@ -1,13 +1,16 @@
 Install NoDogSplash through SSh
 
+``````console
 opkg upgrade
 opkg install nodogsplash
 uci set nodogsplash.@instance[0].enabled=1
 uci commit
 /etc/init.d/nodogsplash start
 /etc/init.d/nodogsplash enable
+``````
 
-Trough web interface go to:  Network > Wifi > Add
+
+Trough web interface go to:  `Network > Wifi > Add`
 
 ![Wifi interface](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/wifi.png)
 ![Wifi config](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/wifi2.png)
