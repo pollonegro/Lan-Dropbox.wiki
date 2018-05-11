@@ -88,7 +88,7 @@ It has been implemented online to cover the possibility of future campaigns of p
 opkg install msmtp 
 ```
 ### D - Once installed, edit the configuration file /etc/msmtprc to include mail host information:
-![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/mail.png)
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/smtp.png)
 
 The `php.ini` file must be edited to include the `sendmail_path = "/usr/bin/msmtp -C /etc/msmtprc` line.
 
