@@ -1,5 +1,3 @@
-
-# 4 - Capacitive portal and additional Wifi interface
 Install NoDogSplash through SSh
 
 opkg upgrade
