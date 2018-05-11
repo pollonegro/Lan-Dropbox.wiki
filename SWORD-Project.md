@@ -18,10 +18,9 @@ navigate to  “192.168.13.1/SWORD”
 ```
 System Information:
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword1.png)
-Web Interface:
+Web Interface and utils:
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword2.png)
-WEP Cracking:
+
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword3.png)
-Reverse Shell VPS:
-![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword4.png)
+
 
