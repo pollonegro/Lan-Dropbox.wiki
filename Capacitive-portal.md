@@ -101,4 +101,4 @@ $referrer = $_SERVER['HTTP_REFERER'];
 ```
 
 The final result is an email alert and the credentials that are stored in a local file on the router:
-![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/pas.png)
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/pass.png)
