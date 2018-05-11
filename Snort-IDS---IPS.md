@@ -1,4 +1,4 @@
-## Is a free and open source network intrusion prevention system (NIPS) and network intrusion detection system (NIDS)
+### Is a free and open source network intrusion prevention system (NIPS) and network intrusion detection system (NIDS)
 
 https://www.snort.org/
 
