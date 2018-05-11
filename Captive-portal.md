@@ -1,6 +1,8 @@
 ### An Captive portal is a 'Rogue Access Point' defined as: 'is a wireless access point that has been installed on a secure network without explicit authorization from a local network administrator, whether added by a well-meaning employee or by a malicious attacker.'
 
-### The intention is to deceive the user and capture their credentials.
+The intention is to deceive the user and capture their credentials.
+
+### Prerequisites: Preparing router:
 
 Install NoDogSplash through SSh
 
