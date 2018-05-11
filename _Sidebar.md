@@ -4,7 +4,7 @@ Index:
 
 [2 - Tor Proxy](https://github.com/pollonegro/Lan-Dropbox/wiki/Tor-Proxy)
 
-[3 - Analyzing communications](https://github.com/pollonegro/Lan-Dropbox/wiki/Installing-OpenWRT)
+[3 - Analyzing communications](https://github.com/pollonegro/Lan-Dropbox/wiki/Analyzing-communications)
 
 [4 - Capacitive portal](https://github.com/pollonegro/Lan-Dropbox/wiki/Capacitive-portal)
 
