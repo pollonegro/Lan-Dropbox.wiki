@@ -6,7 +6,7 @@ Index:
 
 [3 - Analyzing communications](https://github.com/pollonegro/Lan-Dropbox/wiki/Analyzing-communications)
 
-[4 - Capacitive portal](https://github.com/pollonegro/Lan-Dropbox/wiki/Capacitive-portal)
+[4 - Capacitive portal](https://github.com/pollonegro/Lan-Dropbox/wiki/Captive-portal)
 
 [5 - KMS Server](https://github.com/pollonegro/Lan-Dropbox/wiki/KMS-Server)
 
