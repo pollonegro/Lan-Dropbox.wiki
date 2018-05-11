@@ -80,10 +80,9 @@ This page is served from the NoDogSplash server (/etc/nodegsplash/htdocs/) using
 On the other hand...
 It has been implemented online to cover the possibility of future campaigns of physing:
 
-[Cpacitive Portal online](http://emt-madrid.000webhostapp.com/)
+[Capacitive Portal online](http://emt-madrid.000webhostapp.com/)
 
 
-```
 ### C - To send an alert by email, install msmtp on the router by executing the command:
 ```console
 opkg install msmtp 
