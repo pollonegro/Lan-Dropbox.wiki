@@ -6,16 +6,16 @@ Index:
 
 [3 - Analyzing communications](https://github.com/pollonegro/Lan-Dropbox/wiki/Installing-OpenWRT)
 
-4 - Capacitive portal and additional Wifi interface
+[4 - Capacitive portal](https://github.com/pollonegro/Lan-Dropbox/wiki/Capacitive-portal)
 
-5 - KMS Server
+[5 - KMS Server](https://github.com/pollonegro/Lan-Dropbox/wiki/KMS-Server)
 
-6 - SWORD Project
+[6 - SWORD Project](https://github.com/pollonegro/Lan-Dropbox/wiki/SWORD-Project)
 
-7 - Snort
+[7 - Snort](https://github.com/pollonegro/Lan-Dropbox/wiki/Snort-IDS---IPS)
 
-Contributing
+[Contributing]()
 
-Credits
+[Credits]()
 
-License
+[License]()
