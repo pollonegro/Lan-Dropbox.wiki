@@ -1,3 +1,14 @@
+Tcpdump is a tool for command line whose main utility is to analyze the traffic that circulates through the network. It allows the user to capture and display in real time the packets transmitted and received by the network to which the computer is connected.
+
+https://www.tcpdump.org/
+
+
+Bettercap is the 'Swiss Army knife' for 802.11, BLE and Ethernet networks reconnaissance and attacks.
+
+https://www.bettercap.org/
+
+
+
 ### A - SSH on the router with OpenWrt installed (port 22) and install `iptables-mod-tee` with the following command:
 ```console
 opkg update
