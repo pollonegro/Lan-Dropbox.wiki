@@ -100,5 +100,8 @@ $browser = $_SERVER['HTTP_USER_AGENT'];
 $referrer = $_SERVER['HTTP_REFERER'];
 ```
 
-The final result is an email alert and the credentials that are stored in a local file on the router:
+The final result is an email alert and the credentials that are stored in a local file on the router (or in my case, hosted on the ftp server):
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/pass.png)
+
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ftp.png)
+
