@@ -1,136 +1,163 @@
-Prerequisite:
+## 2 - Tor proxy and anonymizing setup
 
-Go check if there is firmware for this device on the official site.
+### A - Login to the router via ssh, and take backup of all related configuration files, change the ssh IP according to your setup.
+```console
+ssh root@192.168.1.1
+cp /etc/config/network  /etc/config/network.bac
+cp /etc/config/dhcp     /etc/config/dhcp.bac
+cp /etc/config/firewall /etc/config/firewall.bac
+cp /etc/config/wireless /etc/config/wireless.bac
+```
+### B - Edit /etc/config/network and add a new network interface wifi
+```console
+config interface   'wifi'
+    option proto   'static'
+    option ipaddr  '192.168.2.1'
+    option netmask '255.255.255.0'
+```
+### C - Edit /etc/config/dhcp and create new DHCP pool for the wifi interface
+```console
+config dhcp 'wifi'
+    option interface    'wifi'
+    option start        '100'    
+    option limit        '150'    
+    option leasetime    '12h' 
+```
+### D - Edit /etc/config/firewall and create a new firewall zone wifi and setup forwarding rules
+```console
+config zone
+    option name    'wifi'
+    option input   'ACCEPT'
+    option output  'ACCEPT'
+    option forward 'REJECT'
+    option network 'wifi'
 
-![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/2.png)
+config forwarding
+    option src     'wifi'
+    option dest    'wan' 
 
-Look for the exact model
+config forwarding
+    option src     'wan'
+    option dest    'wifi'
+```
+### E - Edit /etc/config/wireless to modify the existing Wi-Fi hotspot setup, change the option network to wifi from lan in the wifi-iface section.
+```console
+config wifi-device    'radio0'
+    option type       'mac80211'
+    option hwmode     '11g'
+    option path       'platform/ar933x_wmac'
+    option htmode     'HT20'
+    option channel    '1'
+    option country    'IN'
+    option txpower    '20'
 
-![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/3.png)
+config wifi-iface
+    option device     'radio0'
+    option ssid       'TorAP'
+    option mode       'ap'
+    option network    'wifi'
+    option disabled   '0'
+    option encryption 'psk2'
+    option key        '2GardeniasParaTi'
+```
+### F - Bring up the wifi network interface and restart dnsmasq and network service.
+```console
+ifup wifi
+/etc/init.d/dnsmasq  restart
+/etc/init.d/network  restart
+```
+## OpenWrt tor setup
 
-Download it
-
-![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/4.png)
-
-## 1 - INSTALL OPENWRT:
-
-[Firmware for this device](http://archive.openwrt.org/chaos_calmer/15.05.1/ramips/mt7620/)
-
-Fabric default interface:
-
-![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/5.png)
-![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/6.png)
-![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/7.png)
-
-New OpenWRT interface:
-![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/9.png)
-
-Set password and recommend changing the ip range by default 192.168.1.1 by 192.168.X.X so as not to cause conflict.
-
-![Lan configuration](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/lan1.png)
-![Ip configuration](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/lan2.png)
-
-Activate ssh connection by lan, save and restart
-
-![Ssh connection](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ssh.png)
-
-### Connect by ssh to 192.168.X.X with user:
-root // password_selected
-
-
-
-### A - Copy the OpenWrt’s root filesystem onto an external USB flash drive:
+### G - Install Tor
 ```console
 opkg update
-opkg install block-mount
-opkg install fdisk
+opkg install tor
 ```
-
-### B - Activate USB support and ext4 file system
+### H - I store the Tor related data in the /etc/tor/data folder instead of /var/lib/tor
 ```console
-opkg install kmod-usb-storage
-opkg install kmod-fs-ext4
-opkg install e2fsprogs
-fdisk -l
+mkdir -p /etc/tor/data
 ```
-
-### C - Delete partition and create a new one
+### I - Backup 
 ```console
-fdisk /dev/sda
-
-root@OpenWrt:~# fdisk /dev/sda
-Command (m for help): d
-Selected partition 1
-Partition 1 has been deleted.
-
-Command (m for help): w
-The partition table has been altered.
-Calling ioctl() to re-read partition table.
-Syncing disks.
-
-Create the new partition, 
-root@OpenWrt:~# fdisk /dev/sda
-
-Welcome to fdisk (util-linux 2.25.2).
-Changes will remain in memory only, until you decide to write them.
-Be careful before using the write command.
-
-Command (m for help): n
-Partition type
- p primary (0 primary, 0 extended, 4 free)
- e extended (container for logical partitions)
-Select (default p): p
-Partition number (1-4, default 1): 
-First sector (2048-61489151, default 2048): 
-Last sector, +sectors or +size{K,M,G,T,P} (2048-61489151, default 61489151):
-
-Created a new partition 1 of type 'Linux' and of size 29.3 GiB.
-
-Command (m for help): w
-The partition table has been altered.
-Calling ioctl() to re-read partition table.
-Syncing disks.
+cp /etc/tor/torrc /etc/tor/torrc.bac
 ```
-
-### D - Format the drive to ex4.
+### J - Create a new Tor config file
 ```console
-mkfs.ext4 /dev/sda1
+nano /etc/tor/torrc
+```
+### K - Configuration:
+```console
+DataDirectory /etc/tor/data/
+Log notice file /etc/tor/data/notices.log
+
+AllowUnverifiedNodes middle,rendezvous
+VirtualAddrNetworkIPv4 10.192.0.0/11
+AutomapHostsSuffixes .onion,.exit
+AutomapHostsOnResolve 1
+
+TransPort 9040
+TransListenAddress 192.168.2.1
+
+DNSPort 9053
+DNSListenAddress 192.168.2.1
+
+SocksPort 9050
+SocksBindAddress 192.168.2.1:9050
+SocksBindAddress 192.168.1.1:9050
 ```
 
-### E - Create a mount point and mount the partition you just created.
+### L - Tor start:
 ```console
-mkdir /mnt/sda1
-mount /dev/sda1 /mnt/sda1
+/etc/init.d/tor start
 ```
+### M - Monitor the Tor log data
+```console
+tail -f /etc/tor/data/notices.log (create first archive if dont exist)
+```
+edit Tor init script, `/etc/init.d/tor` to successfully start tor at every boot. I've to add some delay before starting the main tor process. Add sleep 30 before the procd_open_instance line close to the end of `/etc/init.d/tor` file.
 
-### F - Copy the current file system to the USB stick partition.
-```console
-mkdir -p /tmp/cproot
-mount --bind / /tmp/cproot
-tar -C /tmp/cproot -cvf - . | tar -C /mnt/sda1 -xf -
-umount /tmp/cproot
-```
 
-### G - Install nano
-```console
-opkg install nano
-```
-### H - Next use fstab to mount the USB drive when it boots up and use it as root
-```console
-block detect > /etc/config/fstab (create the initial /etc/config/fstab if not exist) or 
-nano /etc/config/fstab
-```
-### I - Add the following to the text file.
-```console
-config 'mount'
- option target /
- option device /dev/sda1
- option fstype ext4
- option options rw,sync
- option enabled 1
- option enabled_fsck 0
-```
-### J - Reboot and test.
+## N - Firewall rules to forward all internet traffic through Tor network
+Add iptables rules to forward all traffic from wlan0 interface through Tor network.
 
-###  So far, ap with OpenWRT and 4GB of space for tools, captures ... and also add anonymity with tor.
+### O - Edit `/etc/firewall.user` file:
+```console
+tor_rules() {
+iptables -t nat -A PREROUTING -i wlan0 -p tcp --dport 22 -j REDIRECT --to-ports 22
+iptables -t nat -A PREROUTING -i wlan0 -p tcp --dport 9050 -j REDIRECT --to-ports 9050
+iptables -t nat -A PREROUTING -i wlan0 -p udp --dport 53 -j REDIRECT --to-ports 9053
+iptables -t nat -A PREROUTING -i wlan0 -p tcp --syn -j REDIRECT --to-ports 9040
+}
+tor_rules
+```
+### P - Restart the firewall service to take the changes effect.
+```console
+/etc/init.d/firewall restart
+```
+This rules wouldn't redirect ssh and SOCKS proxy requests from any device connected through WiFi .
+
+### Q - Avoiding  issues due to low RAM
+Adding a swap space will improve the scenario to a great extent, 8-16 MB of swap space is fine, it never consumes more than 2-3 MB of swap space.
+To add swap space, it may used a dedicated swap partition or simply create a swap file and use it.
+```console
+dd if=/dev/zero of=/swap_file bs=1M count=32
+mkswap /swap_file
+echo 95 > /proc/sys/vm/swappiness
+swapon /swap_file
+```
+### R - To make it permanent add vm.swappiness=95 to the `/etc/sysctl.conf` file.
+```console
+echo 'vm.swappiness=95' >>  /etc/sysctl.conf
+```
+Add swapon /swap_file to `/etc/rc.local` before the `exit 0` line, that's all. Here's how you can check memory usage after activating the swap.
+
+## S - Test the OpenWrt Tor transparent proxy and auto forwarding
+Connect a device to the new Wi-Fi hotspot, the connected device should receive a IP address in the 192.168.2.0/24 range. Check if Tor working or not, open up https://check.torproject.org/ in a browser to verify.
+
+For check your public IP
+```console
+wget -cq http://ident.me -O -
+```
+In firefox proxy configuration is pretty simple, open Edit > Preferences > Advanced > Network > Connection > Settings from the menu bar. Then choose Manual proxy configuration set SOCKS host to 192.168.2.1 and Port 9050 and SOCKS v5 and must check the Remote DNS option. A screenshot bellow,
+![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ff_proxy_config.png)
 
