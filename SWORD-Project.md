@@ -1,5 +1,3 @@
-
-# 6 - SWORD Project (User Friendly Interface)
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/sword.png)
 ```console
 Pros:
