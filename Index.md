@@ -1,10 +1,13 @@
-1 - INSTALL OPENWRT
-* Copy the OpenWrt’s root filesystem onto an external USB flash drive
-* Activate USB support and ext4 file system
-*
-*
-*
-*
-*
-*
-*
+1 - Installing OpenWRT
+
+2 - Tor Proxy
+
+3 - Analyzing communications
+
+4 - Capacitive portal
+
+5 - KMS Server
+
+6 - SWORD Project
+
+7 - Snort IDS/IPS
