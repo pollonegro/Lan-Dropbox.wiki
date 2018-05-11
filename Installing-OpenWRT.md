@@ -10,8 +10,6 @@ Download it
 
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/4.png)
 
-## 1 - INSTALL OPENWRT:
-
 [Firmware for this device](http://archive.openwrt.org/chaos_calmer/15.05.1/ramips/mt7620/)
 
 Fabric default interface:
