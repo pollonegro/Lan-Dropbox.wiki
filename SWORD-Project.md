@@ -12,7 +12,7 @@ Can’t launch Wi-Fi Attacks (while usb is used as storage)
 
 ```console
 Extract these files /www directory
-bash installed on your router otherwise the scripts wont work 
+Make sure you have bash installed otherwise the scripts wont work 
 (opkg update; opkg install bash –force-depends)‏
 give 655 to the /cgi-bin directory (chmod -R 655 /www/cgi-bin/*
 navigate to  “192.168.13.1/SWORD” 
