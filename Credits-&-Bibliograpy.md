@@ -19,3 +19,7 @@ KMS:
 https://technet.microsoft.com/en-us/library/ff793434.aspx
 https://github.com/cokebar/vlmcsd
 https://forums.mydigitallife.net/threads/emulated-kms-servers-on-non-windows-platforms.50234/
+
+
+Personally Thanks:
+Especially my friends and companions Pedro Gil, Rafael and Chema, for the help given and the patience invested! :D
