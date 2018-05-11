@@ -1,6 +1,3 @@
-
-# 5 - KMS Server
-
 ### A - Install: (In OpenWRT shell)
 ```console
 
