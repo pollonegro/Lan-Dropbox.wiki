@@ -14,8 +14,6 @@ Index:
 
 [7 - Snort](https://github.com/pollonegro/Lan-Dropbox/wiki/Snort-IDS---IPS)
 
-[Contributing]()
+[Credits](https://github.com/pollonegro/Lan-Dropbox/wiki/Credits)
 
-[Credits]()
-
-[License]()
+Public License - Educational purposes only
