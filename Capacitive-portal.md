@@ -59,13 +59,17 @@ We want to create a specific presentation page for our target environment in an 
 
 To capture the credentials sent, I use the following codes for the login form (snippet):
 
+Main portal redirection:
+
 ![Main portal](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/cap1.png)
 
-![Gmail redirection](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/cap-gmail1.png)
+Collecting data:
 
 ![Password caption php](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/cap-php.png)
 
+Writing to archive:
 
+![Gmail redirection](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/cap-gmail1.png)
 
 
 This presentation page is served from the NoDogSplash server (/etc/nodegsplash/htdocs/) using port 2050. After a user enters their credentials and sends them, window.location redirects the user to capture.php that is served from the default value of OpenWRT uHTTPd server (/www/) on port 80. Sending credentials to our capture.php page now gives us the ability to use PHP to perform the actions we want. As an example, I want to store the credentials in the router and send me an email to notify me once the credentials have been captured.
