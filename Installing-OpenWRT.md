@@ -1,3 +1,13 @@
+Why OpenWRT..
+List of cool things that you could do with OpenWrt, aside from having it function as a router:
+
+SSH Server for SSH Tunneling, VPN, BitTorrent Client, run Server Software (web server, IRC server, BitTorrent tracker..), perform Traffic-Shaping and QoS, create a Guest Network, capture and Analyze Network Traffic.. etc
+
+In this case, also:
+
+Tor anonymizing proxy, KMS Authenticating Server, Phishing captive portals, Intrusion detection/prevention systems...
+
+
 First of all go check if there is firmware for this device on the official site.
 
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/2.png)
