@@ -73,7 +73,7 @@ bettercap -T [IP VÍCTIMA] --proxy -P POST
 ```
 
 ![Video mitmAp photos](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/mitmap%20poc.mp4)
-[![Video](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/mitmap%20poc.mp4/0.jpg)](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/mitmap%20poc.mp4)
+[![Video](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/mitmap%20poc.mp4)](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/mitmap%20poc.mp4)
 
 
 
