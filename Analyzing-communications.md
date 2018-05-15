@@ -72,7 +72,7 @@ We should see all devices connected to our network, IP 192.168.100.251.
 bettercap -T [IP VÍCTIMA] --proxy -P POST
 ```
 
-[![Video mitmAp](ttps://youtu.be/7wjA2p3Fxx0)](ttps://youtu.be/7wjA2p3Fxx0)
+[![Video mitmAp](ttps://youtu.be/7wjA2p3Fxx0/0.jpg)](ttps://youtu.be/7wjA2p3Fxx0)
 
 
 
