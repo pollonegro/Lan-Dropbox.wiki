@@ -73,7 +73,7 @@ bettercap -T [IP VÍCTIMA] --proxy -P POST
 ```
 
 <div align="center">
-  <a href="https://youtu.be/7wjA2p3Fxx0"><img src="https://youtu.be/7wjA2p3Fxx0/0.jpg" alt="IMAGE ALT TEXT"></a>
+  <a href="https://youtu.be/7wjA2p3Fxx0"><img src="https://github.com/pollonegro/Lan-Dropbox/blob/master/img/asas.png" alt="Youtube Video"></a>
 </div>
 
 [![Video mitmAp](https://youtu.be/7wjA2p3Fxx0/0.jpg)](https://youtu.be/7wjA2p3Fxx0)
