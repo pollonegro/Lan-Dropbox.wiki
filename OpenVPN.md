@@ -327,13 +327,14 @@ Permissions:
 ![chmod](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/chmodscripts.png)
 
 
-VPN Working:
+VPN Service Working:
 
 ![vpnserver-luci](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpnserver-luci.png)
 
 
+Download certificate por future client installation:
 
-
+![cert](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/scp%20ovpn.png)
 
 
 [FUENTE](https://openwrt.org/docs/guide-user/services/vpn/openvpn/server.setup)
