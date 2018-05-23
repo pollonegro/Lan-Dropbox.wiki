@@ -2,6 +2,9 @@
 
 https://www.snort.org/
 
+[OpenWRT Snort Official Instructions](https://wiki.openwrt.org/doc/howto/snort)
+
+
 ### Install:
 
 ```console
