@@ -139,7 +139,8 @@ Log directory = /var/log/snort
   o"  )~   Version 2.3.3 (Build 14)
    ''''    By Martin Roesch & The Snort Team: http://www.snort.org/team.html
            (C) Copyright 1998-2004 Sourcefire Inc., et al.
-To make sure Snort was logging to the remote machine, I checked the syslog there and found these two new entries in /var/log/syslog:
+To make sure Snort was logging to the remote machine, I checked the syslog 
+there and found these two new entries in /var/log/syslog:
 
 Mar  2 15:40:44 192.168.13.1 kernel: vlan1: dev_set_promiscuity(master, 1)
 Mar  2 15:40:44 192.168.13.1 kernel: device vlan1 entered promiscuous mode
