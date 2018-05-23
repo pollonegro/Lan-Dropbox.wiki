@@ -1,6 +1,7 @@
 The OpenVPN server running on your router can provide a secure connection back to your home network while you're away. If you need to access the router itself or any of your home network devices from afar, the OpenVPN server is a great and secure solution. This article provides a concise and correct procedure for setting up an OpenVPN server on your router.
 
 
+
 1 - Install OpenVPN and other required packages to your router.
 
 2 - Generate certificates necessary for both OpenVPN Server running on your router and the OpenVPN Client running on the (remote) client device you will be connecting from.
@@ -10,6 +11,9 @@ The OpenVPN server running on your router can provide a secure connection back t
 4 - Generate an .ovpn file for client devices.
 
 5 - Copy an .ovpn file from your router to your clients.
+
+
+
 
 
 
@@ -29,21 +33,6 @@ opkg update && opkg install openvpn-openssl openssl-util luci-app-openvpn
 ![Install](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/install%20openvpn.png)
 
 ![Install](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/lucivpn.png)
-
-
-### Generate Certificates
-
-``````console
-cd /tmp && wget https://openwrt.org/_export/code/docs/guide-user/services/vpn/openvpn/server.setup?codeblock=3
- 
-mv server.setup?codeblock=3 create-certs.sh && chmod 754 ./create-certs.sh && ./create-certs.sh
-``````
-
-![Install](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpncertgenerating.png)
-
-![Install](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpncertgenerating2.png)
-
-![Install](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpncertgenerating3.png)
 
 
 ### Edit Configuration Files
@@ -207,6 +196,22 @@ uci commit firewall
   uci add_list openvpn.vpnserver.push='dhcp-option DNS 192.168.1.1'
 uci commit openvpn
 ``````
+
+
+### Generate Certificates
+
+``````console
+cd /tmp && wget https://openwrt.org/_export/code/docs/guide-user/services/vpn/openvpn/server.setup?codeblock=3
+ 
+mv server.setup?codeblock=3 create-certs.sh && chmod 754 ./create-certs.sh && ./create-certs.sh
+``````
+
+![Install](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpncertgenerating.png)
+
+![Install](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpncertgenerating2.png)
+
+![Install](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpncertgenerating3.png)
+
 
 
 
