@@ -329,15 +329,23 @@ Permissions:
 
 VPN Service Working:
 
+![status vpn](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/statusvpn.png)
+
 ![vpnserver-luci](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpnserver-luci.png)
 
+![enable start](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/1.png)
+
+![process](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/2.png)
 
 Download certificate por future client installation:
 
 ![cert](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/scp%20ovpn.png)
 
 
-[FUENTE](https://openwrt.org/docs/guide-user/services/vpn/openvpn/server.setup)
+
+
+
+[INST. SOURCE](https://openwrt.org/docs/guide-user/services/vpn/openvpn/server.setup)
 
 
 
