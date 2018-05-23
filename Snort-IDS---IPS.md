@@ -48,6 +48,8 @@ snort -c "snort.conf" -i "lo" --daq-dir /usr/lib/daq
 /etc/init.d/snort start
 ```
 
+![start service](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/snort1.png)
+
 
 snort -i vlan1 &
 
