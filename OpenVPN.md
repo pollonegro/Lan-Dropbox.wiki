@@ -1,4 +1,4 @@
-> The OpenVPN server running on your router can provide a secure connection back to your home network while you're away. If you need to access the router itself or any of your home network devices from afar, the OpenVPN server is a great and secure solution. This article provides a concise and correct procedure for setting up an OpenVPN server on your router.
+The OpenVPN server running on your router can provide a secure connection back to your home network while you're away. If you need to access the router itself or any of your home network devices from afar, the OpenVPN server is a great and secure solution. This article provides a concise and correct procedure for setting up an OpenVPN server on your router.
 
 
 1 - Install OpenVPN and other required packages to your router.
@@ -13,6 +13,11 @@
 
 
 
+Previous backup:
+
+![backups](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/backup%20etc%20config.png)
+
+
 ### Install OpenVPN and Other Packages
 
 SSH into your router and run:
@@ -21,6 +26,9 @@ SSH into your router and run:
 opkg update && opkg install openvpn-openssl openssl-util luci-app-openvpn
 ``````
 
+![Install](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/install%20openvpn.png)
+
+![Install](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/lucivpn.png)
 
 
 ### Generate Certificates
@@ -31,11 +39,18 @@ cd /tmp && wget https://openwrt.org/_export/code/docs/guide-user/services/vpn/op
 mv server.setup?codeblock=3 create-certs.sh && chmod 754 ./create-certs.sh && ./create-certs.sh
 ``````
 
+![Install](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpncertgenerating.png)
+
+![Install](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpncertgenerating2.png)
+
+![Install](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpncertgenerating3.png)
 
 
 ### Edit Configuration Files
 
 create-certs.sh
+
+[create-certs.sh](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/create-certs.sh)
 
 ``````console
 #!/bin/sh
@@ -121,6 +136,8 @@ printf "\n\n  . . .  DONE  . . .  \n\n\n"
 
 
 create-configs.sh
+
+[create-configs.sh](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/create-configs.sh)
 
 ``````console
 #!/bin/sh
@@ -215,9 +232,17 @@ To connect to your router remotely (from the internet) you will need to know the
 
 If you have a static IP from your ISP, copy/paste the script below as-is into your router.
 If your ISP assigns a dynamic IP, you will need to use a DDNS Client service, then uncomment the wanIP=“dynamic.dns.name” line, replacing  dynamic.dns.name with your router's Dynamic DNS name.
+
+![dinamic dns](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/dinamic%20dns.png)
+
+
 Copy-paste the following commands into your router via the SSH session:
 
+
 create-ovpn.sh
+
+[create-ovpn.sh](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/create-ovpn.sh)
+
 ``````
 #!/bin/sh
  
@@ -266,10 +291,22 @@ echo '</tls-auth>'  >> ${OVPN_FILE}
 printf "\n\n\n  . . .  DONE  . . .  \n\n\n"
 ``````
 
+![vpncreate](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpncreate1.png)
+
+![vpncreate](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpncreate2.png)
+
+![vpncreate](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpncreate3.png)
+
+![vpncreate](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpncreate4.png)
+
+![vpncreate](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpncreate5.png)
 
 
 
 copy-certs.sh
+
+![copy-certs.sh](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/copy-certs.png)
+
 ``````console
 #!/bin/sh
  
@@ -281,8 +318,18 @@ echo /etc/openvpn/tls-auth.*  >> /lib/upgrade/keep.d/openvpnserver
 ``````
 
 
+Download certs and upload by scp:
+
+![scp ovpn scripts](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/scp%20ovpn%20scripts.png)
+
+Permissions:
+
+![chmod](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/chmodscripts.png)
 
 
+VPN Working:
+
+![vpnserver-luci](https://github.com/pollonegro/Lan-Dropbox/blob/master/img/ovpn/vpnserver-luci.png)
 
 
 
